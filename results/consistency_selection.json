@@ -1,0 +1,9 @@
+{
+  "trial": 1449,
+  "key": "c797acf538d6151d",
+  "public": 0.5362056317266044,
+  "dev_mean": 0.5361262066707938,
+  "frozen": "2026-12-04T08:27:02+05:30",
+  "rule": "Lowest worst relative WRMSSE compared with LightGBM over the three tuning windows. Ties use the earliest trial.",
+  "sha256": "69f65e8524ae3e7205381c4e80d2eb86aace3625b261e6f8091fb2382c6f37d8"
+}

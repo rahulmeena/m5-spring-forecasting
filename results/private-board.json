@@ -1,0 +1,80 @@
+{
+  "cutoff": "2020-06-30",
+  "source": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/leaderboard?tab=private",
+  "teams": 5558,
+  "rows": [
+    {
+      "rank": 1,
+      "name": "YeonJun IN_STU",
+      "score": 0.52043,
+      "kind": "team",
+      "team_id": 4494781,
+      "submission_id": 16336973
+    },
+    {
+      "rank": 2,
+      "name": "Matthias",
+      "score": 0.52816,
+      "kind": "team",
+      "team_id": 4524051,
+      "submission_id": 16347957
+    },
+    {
+      "rank": 3,
+      "name": "mf",
+      "score": 0.53571,
+      "kind": "team",
+      "team_id": 4817961,
+      "submission_id": 16347269
+    },
+    {
+      "rank": 78,
+      "name": "slaweks",
+      "score": 0.59036,
+      "kind": "team",
+      "team_id": 4483632,
+      "submission_id": 16349230
+    },
+    {
+      "rank": 79,
+      "name": "Consistency-selected",
+      "score": 0.5904435471904865,
+      "kind": "ours",
+      "trial": 1449
+    },
+    {
+      "rank": 79,
+      "name": "Moolsa",
+      "score": 0.59168,
+      "kind": "team",
+      "team_id": 4487481,
+      "submission_id": 16340980
+    },
+    {
+      "rank": 524,
+      "name": "agenlu",
+      "score": 0.69202,
+      "kind": "team",
+      "team_id": 4650548,
+      "submission_id": 15492543
+    },
+    {
+      "rank": 525,
+      "name": "Public-optimized",
+      "score": 0.692043208882814,
+      "kind": "ours",
+      "trial": 1384
+    },
+    {
+      "rank": 525,
+      "name": "keymc021",
+      "score": 0.69245,
+      "kind": "team",
+      "team_id": 4931819,
+      "submission_id": 16258283
+    }
+  ],
+  "rule": "Official final private standings through June 30, 2020 UTC. Every ranked team’s last submission fell before July 1, placing its selected entry before the cutoff. Unranked records are excluded.",
+  "placement": "Independent hypothetical insertion of each local score. Historical competitor ranks stay fixed.",
+  "latest_ranked_team_submission": "2020-06-30T23:58:40.886666700Z"
+}

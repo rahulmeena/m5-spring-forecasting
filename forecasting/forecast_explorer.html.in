@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M5 daily sales and forecasts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#172d36;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:34px 24px}h1{font-size:clamp(26px,4vw,42px);margin:0 0 8px}h2{font-size:21px;margin:0}
+p{line-height:1.45}form{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:24px 0}
+label{font-size:13px;font-weight:600}select,input{display:block;margin-top:5px;border:1px solid #98a9ae;border-radius:5px;background:white;color:#172d36;font-size:15px;padding:8px;max-width:100%}
+.card{background:white;border:1px solid #ccd6d5;border-radius:9px;padding:18px}.plot{height:clamp(320px,49vh,530px);margin:16px 0}
+summary{cursor:pointer;font-weight:600}details{margin:18px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 8px;border-bottom:1px solid #d8dede}th:first-child,td:first-child{text-align:left}
+.table-scroll{overflow:auto}small,#status{color:#435c66}#status:empty{display:none}
+</style></head><body><main>
+<h1>Daily sales and forecasts</h1><p>Compare actual M5 unit sales with frozen forecasts on each day of a 28-day window.</p>
+<form id="filters" onsubmit="return false">
+<label>Forecast window<select id="period"><option value="1">Private · May 23–Jun 19</option><option value="0">Public · Apr 25–May 22</option></select></label>
+<label>Series<select id="scope"><option>All products</option><option>Department</option><option>Product</option></select></label>
+<label id="dlabel" hidden>Department<select id="department"></select></label>
+<label id="plabel" hidden>Product ID<input id="product" list="items" value="HOBBIES_1_001" autocomplete="off" spellcheck="false"><datalist id="items"></datalist></label>
+<label>Store<select id="store"><option>All stores</option></select></label>
+</form><div class="card"><h2 id="heading">All products · All stores</h2>
+<p role="status" id="status">Loading the embedded forecasts…</p><div class="plot"><canvas id="plot" aria-label="Daily units from actual sales and two forecasts"></canvas></div>
+<details><summary>Daily values</summary><div class="table-scroll"><table><thead><tr><th>Date</th><th>Actual units</th><th>Trial 1449</th><th>Trial 1384</th><th>Earlier study</th></tr></thead><tbody id="values"></tbody></table></div></details>
+</div><p><small>Trial 1449 was selected across three windows. Trial 1384 had the lowest public error. Click “Earlier study” in the legend to see the frozen forecast from the 32-recipe study.</small></p>
+</main><script>/* CHART_LIBRARY */</script>
+<script>
+const saved = /* FORECAST_DATA */;
+const el = id => document.getElementById(id);
+const {products,stores,dept,dates} = saved;
+function addOptions(control, entries) {
+  const frag = document.createDocumentFragment();
+  for (const entry of entries) frag.append(new Option(entry,entry));
+  el(control).append(frag);
+}
+addOptions('department', [...new Set(dept)].sort()); addOptions('store',stores); addOptions('items',products);
+const fmt = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+let series, chart;
+function draw() {
+  if (!series) return;
+  const windowIndex = Number(el('period').value), scope = el('scope').value;
+  el('plabel').hidden = scope !== 'Product'; el('dlabel').hidden = scope !== 'Department';
+  const item = el('product').value.trim().toUpperCase(), group = el('department').value;
+  const storeIndex=stores.indexOf(el('store').value), count=products.length*stores.length;
+  if (scope === 'Product' && !products.includes(item)) {
+    el('status').textContent='Choose a matching product ID from the list.';
+    if(chart){chart.destroy();chart=null}
+    el('heading').textContent='Product search';el('values').replaceChildren();return;
+  }
+  el('status').textContent='';
+  const lines=Array.from({length:4},()=>Array(28).fill(0));
+  for (let i=0;i<products.length;i++) {
+    if ((scope==='Department' && dept[i]!==group) || (scope==='Product' && products[i]!==item)) continue;
+    for(let j=0;j<stores.length;j++) {
+      if(storeIndex>=0 && j!==storeIndex) continue;
+      for(let k=0;k<4;k++) {
+        const start=((windowIndex*4+k)*count+i*stores.length+j)*28;
+        for(let d=0;d<28;d++)lines[k][d]+=series[start+d];
+      }
+    }
+  }
+  const scopeLabel=scope==='Department'?group:scope==='Product'?item:scope;
+  el('heading').textContent=scopeLabel+' · '+el('store').value;
+  const labels=dates[windowIndex], seriesLabels=['Actual sales','Trial 1449 · consistency','Trial 1384 · public best','Earlier study'];
+  const colors=['#172d36','#007c70','#bd6025','#775aa2'];
+  const datasets=lines.map((data,k)=>({label:seriesLabels[k],data,borderColor:colors[k],backgroundColor:colors[k],
+    borderDash:[[],[7,4],[7,3,2,3],[3,3]][k],hidden:chart?!chart.isDatasetVisible(k):k===3,pointRadius:k===0?2.5:0,pointHoverRadius:4,borderWidth:k===0?2.6:2}));
+  if(chart){chart.data={labels,datasets};chart.update('none')}
+  else chart=new Chart(el('plot'),{type:'line',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,
+    animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom'}},
+    scales:{x:{ticks:{maxTicksLimit:8,callback:function(v){return this.getLabelForValue(v).slice(5)}},title:{display:true,text:'Date in 2016'}},
+    y:{title:{display:true,text:'Units sold'}}}}});
+  const body=el('values'); body.replaceChildren();
+  labels.forEach((date,d)=>{const row=body.insertRow();[date,...lines.map(a=>fmt.format(a[d]))].forEach(v=>row.insertCell().textContent=v)});
+}
+async function ready(){
+  const array=Uint8Array.from(atob(saved.values),c=>c.charCodeAt(0));delete saved.values;
+  const stream=new Blob([array]).stream().pipeThrough(new DecompressionStream('gzip'));
+  series=new Float32Array(await new Response(stream).arrayBuffer());
+  if(series.length!==2*4*products.length*stores.length*28)throw Error('Unexpected dataset dimensions');
+  el('filters').addEventListener('input',draw);el('filters').addEventListener('change',draw);draw();
+}
+ready().catch(err=>{el('status').textContent='The forecasts could not be displayed. Open this file in a current browser. '+err.message});
+</script></body></html>

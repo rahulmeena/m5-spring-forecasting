@@ -1,0 +1,22 @@
+{
+  "trial": 267,
+  "public": 0.5728845164690423,
+  "seconds_three_folds": 2756.41,
+  "cutoffs": {
+    "1857": {
+      "available_item_days": 56619930,
+      "training_dates": 1461,
+      "labeled_rows": 37955700
+    },
+    "1885": {
+      "available_item_days": 57473650,
+      "training_dates": 1489,
+      "labeled_rows": 38809384
+    },
+    "1913": {
+      "available_item_days": 58327370,
+      "training_dates": 1517,
+      "labeled_rows": 39663104
+    }
+  }
+}

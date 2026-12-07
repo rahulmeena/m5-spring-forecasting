@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.DS_Store
+*.py[cod]
+forecasting/data/
+forecasting/baseline_result.json
+forecasting/comparison/
+forecasting/improved/
+forecasting/research/
+forecasting/overnight/

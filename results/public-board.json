@@ -1,0 +1,192 @@
+{
+  "cutoff": "2020-05-31",
+  "source": "https://huggingface.co/datasets/Yarina/Meta_Kaggle_Dataset_Archive_2026-03-12/tree/315266ea0d3fb31ce3ca576b394af442a766f99d/metakaggle",
+  "sourceDataset": "https://www.kaggle.com/datasets/kaggle/meta-kaggle",
+  "sourceRevision": "315266ea0d3fb31ce3ca576b394af442a766f99d",
+  "teams": 4444,
+  "submissions": 71747,
+  "competitionId": 18599,
+  "rows": [
+    {
+      "rank": 1,
+      "name": "CE",
+      "score": 0.42714,
+      "displayScore": "0.42714",
+      "fullPrecisionScore": 0.42714888564872006,
+      "kind": "team",
+      "teamId": 4543989,
+      "submissionId": 15873721,
+      "date": "2020-05-31"
+    },
+    {
+      "rank": 2,
+      "name": "lpyczn",
+      "score": 0.43087,
+      "displayScore": "0.43087",
+      "fullPrecisionScore": 0.43087800422248174,
+      "kind": "team",
+      "teamId": 4790756,
+      "submissionId": 15883736,
+      "date": "2020-05-31"
+    },
+    {
+      "rank": 3,
+      "name": "Li_STU",
+      "score": 0.44259,
+      "displayScore": "0.44259",
+      "fullPrecisionScore": 0.44259176447045756,
+      "kind": "team",
+      "teamId": 4844895,
+      "submissionId": 15873536,
+      "date": "2020-05-31"
+    },
+    {
+      "rank": 25,
+      "name": "alsk",
+      "score": 0.45719,
+      "displayScore": "0.45719",
+      "fullPrecisionScore": 0.45719910249875695,
+      "kind": "team",
+      "teamId": 4894312,
+      "submissionId": 15885733,
+      "date": "2020-05-31"
+    },
+    {
+      "rank": 26,
+      "name": "Public selection",
+      "score": 0.4576696776911833,
+      "displayScore": "0.45767",
+      "fullPrecisionScore": 0.4576696776911833,
+      "kind": "ours",
+      "trial": 1384
+    },
+    {
+      "rank": 26,
+      "name": "LkhagvadorjMunkhdalai",
+      "score": 0.45776,
+      "displayScore": "0.45776",
+      "fullPrecisionScore": 0.45776705952236263,
+      "kind": "team",
+      "teamId": 4483273,
+      "submissionId": 15786244,
+      "date": "2020-05-25"
+    },
+    {
+      "rank": 1977,
+      "name": "Rajfux_STU",
+      "score": 0.53605,
+      "displayScore": "0.53605",
+      "fullPrecisionScore": 0.5360510055558176,
+      "kind": "team",
+      "teamId": 4835727,
+      "submissionId": 15472251,
+      "date": "2020-05-04"
+    },
+    {
+      "rank": 1978,
+      "name": "Consistency selection",
+      "score": 0.5362056317244979,
+      "displayScore": "0.53621",
+      "fullPrecisionScore": 0.5362056317244979,
+      "kind": "ours",
+      "trial": 1449
+    },
+    {
+      "rank": 1978,
+      "name": "Astakhov Anton (OM)",
+      "score": 0.53623,
+      "displayScore": "0.53623",
+      "fullPrecisionScore": 0.5362334085657243,
+      "kind": "team",
+      "teamId": 4731985,
+      "submissionId": 15562630,
+      "date": "2020-05-10"
+    }
+  ],
+  "comparisons": [
+    {
+      "trial": 1384,
+      "rank": 26,
+      "betterTeams": 25,
+      "tiedTeams": 0,
+      "fasterNeighbor": {
+        "rank": 25,
+        "name": "alsk",
+        "score": 0.45719,
+        "displayScore": "0.45719",
+        "fullPrecisionScore": 0.45719910249875695,
+        "kind": "team",
+        "teamId": 4894312,
+        "submissionId": 15885733,
+        "date": "2020-05-31"
+      },
+      "slowerNeighbor": {
+        "rank": 26,
+        "name": "LkhagvadorjMunkhdalai",
+        "score": 0.45776,
+        "displayScore": "0.45776",
+        "fullPrecisionScore": 0.45776705952236263,
+        "kind": "team",
+        "teamId": 4483273,
+        "submissionId": 15786244,
+        "date": "2020-05-25"
+      }
+    },
+    {
+      "trial": 1449,
+      "rank": 1978,
+      "betterTeams": 1977,
+      "tiedTeams": 0,
+      "fasterNeighbor": {
+        "rank": 1977,
+        "name": "Rajfux_STU",
+        "score": 0.53605,
+        "displayScore": "0.53605",
+        "fullPrecisionScore": 0.5360510055558176,
+        "kind": "team",
+        "teamId": 4835727,
+        "submissionId": 15472251,
+        "date": "2020-05-04"
+      },
+      "slowerNeighbor": {
+        "rank": 1978,
+        "name": "Astakhov Anton (OM)",
+        "score": 0.53623,
+        "displayScore": "0.53623",
+        "fullPrecisionScore": 0.5362334085657243,
+        "kind": "team",
+        "teamId": 4731985,
+        "submissionId": 15562630,
+        "date": "2020-05-10"
+      }
+    }
+  ],
+  "rankMethod": "Reconstructed from submissions dated on or before May 31, 2020. Join all M5 Accuracy Team IDs to the full submissions export, retain each non-benchmark team’s lowest finite full-precision public WRMSSE in that period, and use 1 plus the number of strictly lower scores. Each local trial is inserted independently into the historical team standings. Historical ranks are unchanged. The table displays Kaggle’s original precision for teams and locally rounded scores for our trials.",
+  "scope": "Archived team names and IDs are taken from the snapshot. The export does not preserve all historical name/merger or disqualification events. Includes unranked historical team IDs such as CE. Retains rows with IsAfterDeadline marked true when SubmissionDate meets the historical cutoff. The reconstruction uses archive dates, which have day precision; it is a comparison through May 31, not a reconstruction of the exact moment of the June 1 release or an official historical leaderboard snapshot.",
+  "includingOnlyScoresDatedThroughCutoff": {
+    "teams": 4444,
+    "hypotheticalRanks": {
+      "1384": 26,
+      "1449": 1978
+    }
+  },
+  "dataDateRange": [
+    "2020-03-03",
+    "2020-05-31"
+  ],
+  "allCompetitionTeamIds": 64705,
+  "coverage": {
+    "all_team_rows": 8848679,
+    "nul_markers_replaced_teams": 1,
+    "all_submission_rows": 17343061,
+    "all_competition_submission_rows": 110542,
+    "eligible_by_date": 71747,
+    "scored_before_cutoff_by_submission_date": 71747,
+    "practice_flag_rows_retained": 2162,
+    "benchmark_rows_excluded": 34
+  },
+  "sha256": {
+    "Teams.csv": "4002e459cc3b6cbc8f0acbccbe8924ebb0fa843ff7fe22b613530c75e1e923ca",
+    "Submissions.csv": "2e07de429d4771c88bd493e4115216df9f7787313469b18d85c73ef68818a762"
+  }
+}

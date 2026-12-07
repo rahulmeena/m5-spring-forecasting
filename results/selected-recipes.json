@@ -1,0 +1,502 @@
+[
+  {
+    "trial": 1,
+    "key": "ccd8e9250ca8cf2d",
+    "config": {
+      "family": "previous LightGBM"
+    },
+    "family": "previous LightGBM",
+    "early": 0.6273708688958552,
+    "middle": 0.5251887757665655,
+    "public": 0.5671840210908328,
+    "dev_mean": 0.5762798223312104,
+    "best_public": 0.5671840210908328,
+    "seconds": 20.08,
+    "finished": "2026-12-04T01:51:57+05:30"
+  },
+  {
+    "trial": 1384,
+    "key": "84fef7359ae48c50",
+    "config": {
+      "family": "temporal transfer",
+      "source": {
+        "family": "calendar composition",
+        "source": {
+          "family": "regional calendar",
+          "source": {
+            "family": "daily allocation",
+            "source": {
+              "family": "product totals",
+              "source": {
+                "family": "intermittent demand",
+                "source": {
+                  "base": "hybrid",
+                  "item": {
+                    "family": "recursive",
+                    "params": {
+                      "loss": "poisson",
+                      "lr": 0.04,
+                      "leaves": 63,
+                      "days": 365,
+                      "stride": 3,
+                      "rounds": 450,
+                      "power": 1.45,
+                      "seed": 17,
+                      "expected_counts": "empirical"
+                    },
+                    "mix": 0.5
+                  },
+                  "group": {
+                    "family": "calendar",
+                    "params": {
+                      "smooth": 85,
+                      "years_decay": 2000,
+                      "shrink": 0.5,
+                      "half": 12,
+                      "annual": 0.35,
+                      "trend": 0.4
+                    },
+                    "mix": 0.53
+                  },
+                  "family": "adjust blend",
+                  "reconciliation": 0.4
+                },
+                "method": {
+                  "method": "tsb",
+                  "occurrence": 0.22,
+                  "size": 0.2,
+                  "season_weeks": 26,
+                  "prior_units": 80
+                },
+                "weight": 0.15,
+                "gate": "all",
+                "preserve": 1.0
+              },
+              "target": {
+                "level": "state",
+                "model": "direct",
+                "params": {
+                  "days": 750,
+                  "stride": 2,
+                  "seed": 24,
+                  "objective": "tweedie",
+                  "power": 1.2,
+                  "rounds": 450,
+                  "lr": 0.05,
+                  "leaves": 47
+                }
+              },
+              "weight": 0.35,
+              "passes": 3
+            },
+            "period": "weekday",
+            "weight": 0.9,
+            "calendar": {
+              "family": "calendar",
+              "params": {
+                "smooth": 85,
+                "years_decay": 2000,
+                "shrink": 0.12,
+                "half": 16,
+                "annual": 0,
+                "trend": 0.75
+              },
+              "mix": 0.7
+            }
+          },
+          "params": {
+            "smooth": 85,
+            "years_decay": 2000,
+            "shrink": 0.12,
+            "half": 16,
+            "annual": 0,
+            "trend": 1.3
+          },
+          "levels": [
+            1
+          ],
+          "period": "weekday",
+          "weight": 0.95,
+          "restore": 1.0,
+          "total_mix": 0
+        },
+        "challenger": {
+          "family": "upper network",
+          "source": {
+            "family": "daily allocation",
+            "source": {
+              "family": "product totals",
+              "source": {
+                "family": "intermittent demand",
+                "source": {
+                  "base": "hybrid",
+                  "item": {
+                    "family": "recursive",
+                    "params": {
+                      "loss": "poisson",
+                      "lr": 0.04,
+                      "leaves": 63,
+                      "days": 365,
+                      "stride": 3,
+                      "rounds": 450,
+                      "power": 1.45,
+                      "seed": 17,
+                      "expected_counts": "empirical"
+                    },
+                    "mix": 0.5
+                  },
+                  "group": {
+                    "family": "calendar",
+                    "params": {
+                      "smooth": 85,
+                      "years_decay": 2000,
+                      "shrink": 0.5,
+                      "half": 12,
+                      "annual": 0.35,
+                      "trend": 0.4
+                    },
+                    "mix": 0.53
+                  },
+                  "family": "adjust blend",
+                  "reconciliation": 0.4
+                },
+                "method": {
+                  "method": "tsb",
+                  "occurrence": 0.22,
+                  "size": 0.2,
+                  "season_weeks": 26,
+                  "prior_units": 80
+                },
+                "weight": 0.15,
+                "gate": "all",
+                "preserve": 1.0
+              },
+              "target": {
+                "level": "state",
+                "model": "direct",
+                "params": {
+                  "days": 750,
+                  "stride": 2,
+                  "seed": 24,
+                  "objective": "tweedie",
+                  "power": 1.2,
+                  "rounds": 450,
+                  "lr": 0.05,
+                  "leaves": 47
+                }
+              },
+              "weight": 0.35,
+              "passes": 3
+            },
+            "calendar": {
+              "family": "calendar",
+              "params": {
+                "smooth": 85,
+                "years_decay": 2000,
+                "shrink": 0.5,
+                "half": 12,
+                "annual": 0.35,
+                "trend": 0.4
+              },
+              "mix": 0.64
+            },
+            "period": "weekday",
+            "weight": 0.4
+          },
+          "net": {
+            "width": 40,
+            "dropout": 0.15,
+            "epochs": 16,
+            "hierarchy_weight": 0.35,
+            "lr": 0.0008,
+            "seed": 24
+          },
+          "levels": [
+            9,
+            3,
+            1
+          ],
+          "shape": "daily",
+          "weight": 0.35
+        },
+        "fixed": "department",
+        "period": "weekday",
+        "weight": 0.95
+      },
+      "challenger": {
+        "family": "upper network",
+        "source": {
+          "family": "daily allocation",
+          "source": {
+            "family": "product totals",
+            "source": {
+              "family": "intermittent demand",
+              "source": {
+                "base": "hybrid",
+                "item": {
+                  "family": "recursive",
+                  "params": {
+                    "loss": "poisson",
+                    "lr": 0.04,
+                    "leaves": 63,
+                    "days": 365,
+                    "stride": 3,
+                    "rounds": 450,
+                    "power": 1.45,
+                    "seed": 17,
+                    "expected_counts": "empirical"
+                  },
+                  "mix": 0.5
+                },
+                "group": {
+                  "family": "calendar",
+                  "params": {
+                    "smooth": 85,
+                    "years_decay": 2000,
+                    "shrink": 0.5,
+                    "half": 12,
+                    "annual": 0.35,
+                    "trend": 0.4
+                  },
+                  "mix": 0.53
+                },
+                "family": "adjust blend",
+                "reconciliation": 0.4
+              },
+              "method": {
+                "method": "tsb",
+                "occurrence": 0.22,
+                "size": 0.2,
+                "season_weeks": 26,
+                "prior_units": 80
+              },
+              "weight": 0.15,
+              "gate": "all",
+              "preserve": 1.0
+            },
+            "target": {
+              "level": "state",
+              "model": "direct",
+              "params": {
+                "days": 750,
+                "stride": 2,
+                "seed": 24,
+                "objective": "tweedie",
+                "power": 1.2,
+                "rounds": 450,
+                "lr": 0.05,
+                "leaves": 47
+              }
+            },
+            "weight": 0.35,
+            "passes": 3
+          },
+          "calendar": {
+            "family": "calendar",
+            "params": {
+              "smooth": 85,
+              "years_decay": 2000,
+              "shrink": 0.5,
+              "half": 12,
+              "annual": 0.35,
+              "trend": 0.4
+            },
+            "mix": 0.64
+          },
+          "period": "weekday",
+          "weight": 0.4
+        },
+        "net": {
+          "width": 40,
+          "dropout": 0.15,
+          "epochs": 16,
+          "hierarchy_weight": 0.35,
+          "lr": 0.0008,
+          "seed": 24
+        },
+        "levels": [
+          9,
+          3,
+          1
+        ],
+        "shape": "daily",
+        "weight": 0.35
+      },
+      "level": "department",
+      "margin": "weekday",
+      "weight": 1.0
+    },
+    "family": "temporal transfer",
+    "early": 0.5946641988327517,
+    "middle": 0.5588460996039457,
+    "public": 0.4576696776026788,
+    "dev_mean": 0.5767551492183487,
+    "best_public": 0.4576696776026788,
+    "seconds": 2.22,
+    "finished": "2026-12-04T08:12:16+05:30"
+  },
+  {
+    "trial": 1449,
+    "key": "c797acf538d6151d",
+    "config": {
+      "family": "dev-fit blend",
+      "members": [
+        {
+          "family": "daily allocation",
+          "source": {
+            "base": "hybrid",
+            "item": {
+              "family": "recursive",
+              "params": {
+                "loss": "poisson",
+                "lr": 0.04,
+                "leaves": 63,
+                "days": 365,
+                "stride": 3,
+                "rounds": 450,
+                "power": 1.45,
+                "seed": 17
+              },
+              "mix": 0.3
+            },
+            "group": {
+              "family": "calendar",
+              "params": {
+                "smooth": 85,
+                "years_decay": 2000,
+                "shrink": 0.5,
+                "half": 12,
+                "annual": 0.35,
+                "trend": 0.4
+              },
+              "mix": 0.53
+            },
+            "family": "adjust blend",
+            "reconciliation": 0.75
+          },
+          "calendar": {
+            "family": "calendar analog",
+            "mix": 1.0,
+            "params": {
+              "level": 56,
+              "season_band": 35,
+              "year_decay": 0.8,
+              "recent": 0.25,
+              "month_band": 4.0,
+              "snap_discount": 0.25,
+              "momentum": 0.25
+            }
+          },
+          "period": "week",
+          "weight": 0.55
+        },
+        {
+          "family": "matched weekdays",
+          "source": {
+            "family": "daily allocation",
+            "source": {
+              "family": "product totals",
+              "source": {
+                "family": "intermittent demand",
+                "source": {
+                  "base": "hybrid",
+                  "item": {
+                    "family": "recursive",
+                    "params": {
+                      "loss": "poisson",
+                      "lr": 0.04,
+                      "leaves": 63,
+                      "days": 365,
+                      "stride": 3,
+                      "rounds": 450,
+                      "power": 1.45,
+                      "seed": 17,
+                      "expected_counts": "empirical"
+                    },
+                    "mix": 0.5
+                  },
+                  "group": {
+                    "family": "calendar",
+                    "params": {
+                      "smooth": 85,
+                      "years_decay": 2000,
+                      "shrink": 0.5,
+                      "half": 12,
+                      "annual": 0.35,
+                      "trend": 0.4
+                    },
+                    "mix": 0.53
+                  },
+                  "family": "adjust blend",
+                  "reconciliation": 0.4
+                },
+                "method": {
+                  "method": "tsb",
+                  "occurrence": 0.22,
+                  "size": 0.2,
+                  "season_weeks": 26,
+                  "prior_units": 80
+                },
+                "weight": 0.15,
+                "gate": "all",
+                "preserve": 1.0
+              },
+              "target": {
+                "level": "state",
+                "model": "direct",
+                "params": {
+                  "days": 750,
+                  "stride": 2,
+                  "seed": 24,
+                  "objective": "tweedie",
+                  "power": 1.2,
+                  "rounds": 450,
+                  "lr": 0.05,
+                  "leaves": 47
+                }
+              },
+              "weight": 0.35,
+              "passes": 3
+            },
+            "calendar": {
+              "family": "calendar",
+              "params": {
+                "smooth": 85,
+                "years_decay": 2000,
+                "shrink": 0.5,
+                "half": 12,
+                "annual": 0.35,
+                "trend": 0.4
+              },
+              "mix": 0.64
+            },
+            "period": "weekday",
+            "weight": 0.95
+          },
+          "profile": {
+            "response": "ratio",
+            "rich": true,
+            "ridge": 0.3,
+            "half_life": 1100,
+            "pool": 0,
+            "stride": 2
+          },
+          "weight": 0.35
+        }
+      ],
+      "source_trials": [
+        432,
+        977
+      ],
+      "weight": 0.1108
+    },
+    "family": "dev-fit blend",
+    "early": 0.5764932421646823,
+    "middle": 0.4957591711769052,
+    "public": 0.5362056317266044,
+    "dev_mean": 0.5361262066707938,
+    "best_public": 0.4576696776026788,
+    "seconds": 0.74,
+    "finished": "2026-12-04T08:18:25+05:30"
+  }
+]

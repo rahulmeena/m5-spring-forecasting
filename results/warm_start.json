@@ -1,0 +1,5 @@
+{
+  "metric": "mean WRMSSE on origins 1857 and 1885",
+  "winner": "country@adjust~mix|blend:patch+dept:0.75|patch_2pass+dept|0.35~longhistory~1.0@0.35",
+  "dev_wrmsse": 0.5586475501826627
+}
